@@ -51,7 +51,7 @@ namespace Lab6
             (char, double)[] answer = null;
             
 
-            // code here
+            
             string alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
             int[] counts = new int[alphabet.Length];
             int total = 0;
@@ -74,7 +74,7 @@ namespace Lab6
             answer = list.ToArray();
 
             return answer;
-            
+            // code here
 
             
             // end
@@ -187,6 +187,9 @@ namespace Lab6
                         && char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
                         c = ',';
                     current += c;
+                    if (c == '.' && j > 0 && j + 1 < symbols[i].Length
+                        && char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
+                        c = ',';
 
                     if (!ends.Contains(c)) continue;
 
