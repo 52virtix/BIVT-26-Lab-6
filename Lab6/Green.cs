@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 namespace Lab6
 {
     public class Green
     {
         #region  place for your methods (2+)
+
         public string[] GetWords(string text)
         {
             var words = new List<string>();
@@ -45,13 +47,11 @@ namespace Lab6
         }
 
         #endregion
-        
+
         public (char, double)[] Task1(string text)
         {
             (char, double)[] answer = null;
-            
 
-            
             string alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
             int[] counts = new int[alphabet.Length];
             int total = 0;
@@ -74,18 +74,11 @@ namespace Lab6
             answer = list.ToArray();
 
             return answer;
-            // code here
-
-            
-            // end
-
-            return answer;
         }
         public char[] Task2(string text)
         {
             char[] answer = null;
-            
-            // code here
+
             if (string.IsNullOrEmpty(text)) return answer;
 
             string alphabet = "abcdefghijklmnopqrstuvwxyzабвгдеёжзийклмнопрстуфхцчшщъыьэюя";
@@ -108,17 +101,10 @@ namespace Lab6
             answer = list.ToArray();
 
             return answer;
-            
-            // end
-
-            return answer;
         }
         public string[] Task3(string text, string sequence)
         {
             string[] answer = null;
-            
-            // code here
-            
 
             if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(sequence)) return answer;
 
@@ -129,11 +115,6 @@ namespace Lab6
                     list.Add(word);
             }
             answer = list.ToArray();
-
-            return answer;
-
-            
-            // end
 
             return answer;
         }
@@ -155,18 +136,11 @@ namespace Lab6
             }
 
             return answer;
-            
-            // end
-
-            
         }
         public (int, double) Task5(char[][] symbols, out string[][] sentences)
         {
             (int, double) answer = (0, 0d);
             sentences = null;
-
-            // code here
-           
 
             if (symbols == null || symbols.Length == 0) return answer;
 
@@ -183,13 +157,8 @@ namespace Lab6
                 for (int j = 0; j < symbols[i].Length; j++)
                 {
                     char c = symbols[i][j];
-                    if (c == '.' && j > 0 && j + 1 < symbols[i].Length
-                        && char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
-                        c = ',';
+
                     current += c;
-                    if (c == '.' && j > 0 && j + 1 < symbols[i].Length
-                        && char.IsDigit(symbols[i][j - 1]) && char.IsDigit(symbols[i][j + 1]))
-                        c = ',';
 
                     if (!ends.Contains(c)) continue;
 
@@ -210,10 +179,6 @@ namespace Lab6
 
             answer = (max, (double)total / symbols.Length);
 
-          
-
-            // end
-            
             return answer;
         }
     }
